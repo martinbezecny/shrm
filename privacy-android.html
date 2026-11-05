@@ -18,7 +18,7 @@
 <main>
 
   <header class="hero">
-    <p class="eyebrow">Privacy policy &middot; Android version 3.2</p>
+    <p class="eyebrow">Privacy policy &middot; Android version 3.3</p>
     <h1>Nothing leaves<span>your phone.</span></h1>
     <p class="lede">This is short because there is almost nothing to describe.</p>
   </header>
@@ -40,7 +40,8 @@
     <h2>Your heart rate readings</h2>
     <p>Readings arrive from your Bluetooth sensor, appear on screen, and are written to files inside the app's own storage on your device. They stay there. They are never transmitted, never uploaded, and never seen by the developer or anyone else. The developer has no access to your readings, your session history, or your settings, and no technical means of obtaining them.</p>
     <p>Session history is likewise stored only on the device, as plain CSV files in the app's private directory, which no other app can read.</p>
-    <p>The live graph added in version 3.2 draws the last five minutes from a buffer held in memory while the app runs. It writes nothing beyond the session file already described, and the buffer is emptied when recording stops or the app closes.</p>
+    <p>The live graph added in version 3.2 draws recent readings from a buffer held in memory while the app runs. Since version 3.3 you can choose how far back it looks (1, 5, 15, or 30 minutes), and the buffer retains up to 30 minutes to allow that. It writes nothing beyond the session file already described, and the buffer is emptied when recording stops or the app closes.</p>
+    <p>If the phone runs out of storage mid-session, the app tells you the session is no longer being saved and keeps whatever recording data it can for recovery. A session recovered only in part is marked incomplete in History. A short note recording that outcome (not the readings) is kept in a private settings file until you acknowledge it.</p>
   </section>
 
   <section id="zones">
@@ -57,16 +58,17 @@
 
   <section>
     <h2>Exporting and sharing</h2>
-    <p>You can export a session as a CSV or PDF file, or every session at once as a ZIP archive. The app prepares the file on your device and hands it to the standard Android share sheet, at which point <strong>you choose where it goes</strong>: Files, Drive, Gmail, a messaging app, or anywhere else installed on your phone. The file is passed as a temporary content URI, which grants the app you picked access to that one file and to nothing else.</p>
+    <p>You can export a session as a CSV or PDF file, or every session at once as a ZIP archive of CSV files. The ZIP can be imported again to restore the sessions. The app prepares the file on your device and hands it to the standard Android share sheet, at which point <strong>you choose where it goes</strong>: Files, Drive, Gmail, a messaging app, or anywhere else installed on your phone. The file is passed as a temporary content URI, which grants the app you picked access to that one file and to nothing else.</p>
     <p>This is the only route by which your data can deliberately leave the device, and only you can open it. Once a file has been sent somewhere, it is governed by the privacy policy of whatever service or app you sent it to, not by this one. Choose deliberately.</p>
+    <p>Since version 3.3 an exported CSV, including each file inside the ZIP, also begins with a few lines of metadata: the name your heart rate monitor advertises over Bluetooth, the exact start time, and the time zone of the session. The monitor's name can identify the device (some include a serial number), so check it before sharing. The PDF already showed it.</p>
     <p>An exported CSV carries the zone thresholds that were in force for that session, meaning the maximum heart rate and the five boundaries calculated from it. Your age and sex are not written to it, nor to the PDF, which shows the same zone lines you see on screen.</p>
     <p>Files prepared for export are held temporarily in the app's cache and removed automatically within a day.</p>
-    <p>Importing works the same way in reverse. The app reads only the files you hand it through the system file picker; it requests no storage permission and cannot see the rest of your phone.</p>
+    <p>Importing works the same way in reverse. The app reads only the files you hand it through the system file picker; it requests no storage permission and cannot see the rest of your phone. Export and import are capped at 20 MiB per file, 200 MiB in total, and 2,000 entries; the app says so if a limit stops the operation.</p>
   </section>
 
   <section>
     <h2>Android backup</h2>
-    <p>Android's own backup service is left switched on, but the health data is withheld from it. Your recorded sessions and your zone settings, age, sex, and the manual or measured maximum, are excluded from the daily backup into your Google account, on every Android version the app supports. Theme, text size, voice readout, and donation state are ordinary preference data and still restore after a reinstall.</p>
+    <p>Android's own backup service is left switched on, but the health data is withheld from it. Your recorded sessions, your zone settings (age, sex, and the manual or measured maximum), and the note about any failed recording are excluded from the daily backup into your Google account, on every Android version the app supports. Theme, text size, voice readout, and donation state are ordinary preference data and still restore after a reinstall.</p>
     <p>On Android 12 and later, a direct phone-to-phone transfer is treated differently: it is local, you start it yourself when setting up the new device, and it carries everything, history included, so that replacing a phone is not a data-loss event. To move your history at any other time, use the ZIP export and import on the history screen.</p>
     <p>If you would rather no backup happened at all, turn it off for this app in your phone's system settings, under Google, then Backup.</p>
   </section>
@@ -92,6 +94,7 @@
     <p>On Android 11 and older the system delivers Bluetooth scan results only to apps holding a location permission, and only while Location is switched on. The app therefore asks for it on those versions, and will tell you if Location is off. It does not read your location, does not store it, and does not use it for anything: the permission exists solely because older versions of Android make it the price of a Bluetooth scan.</p>
     <p>Since version 3.1 the app keeps recording with the screen off or another app in front, through a foreground service that shows a persistent notification with the current heart rate and a Stop button. On Android 13 and later it asks for permission to post that notification. Refusing it hides the notification but does not stop recording. The notification is drawn by Android on your own phone; depending on your lock screen settings, your heart rate may be visible there while a session runs.</p>
     <p>The app also declares the foreground service and wake lock permissions, which Android grants without asking. They keep the recording and its reconnection attempts alive while the screen is off and give the app no access to any data.</p>
+    <p>To find the speech engines installed on your phone, the app declares a package visibility query for Android's text-to-speech service. It is not a runtime permission, and the result stays on the device.</p>
     <p>No camera, microphone, contacts, photos, storage, body sensor, or internet permission is requested.</p>
   </section>
 
@@ -103,6 +106,7 @@
 
   <section>
     <h2>Google</h2>
+    <p>Since version 3.3 the app uses Google Play's in-app update API. At launch it asks the Play Store app on your phone whether a newer version exists; if so, Play offers the update and you decide whether to install it. The request is made by Google Play, not by this app, which still holds no internet permission and sends no data of its own. Google handles it under its privacy policy.</p>
     <p>Your download is a transaction with Google, not with the developer. Google Play handles distribution and any payment, may collect information about the download and about your use of the Play Store, and may provide the developer with aggregate statistics and crash reports that do not identify individual users. That processing is governed by Google's privacy policy, not this one.</p>
   </section>
 
@@ -141,7 +145,7 @@
 </main>
 
 <footer>
-  <p class="meta">Applies to Android version 3.2 &middot; Last updated 14 October 2026</p>
+  <p class="meta">Applies to Android version 3.3 &middot; Last updated 30 October 2026</p>
 </footer>
 
 </body>
