@@ -78,19 +78,25 @@
           <li><b>Put the strap on.</b> Most straps only transmit while worn, and dry electrodes give nothing. Moisten the contact pads.</li>
           <li><b>Disconnect it from everything else.</b> Nearly all straps accept one connection at a time. A paired watch, bike computer, or another app will hold the strap and make it invisible here.</li>
           <li><b>Check the strap's battery.</b> A weak cell often advertises but never sends readings.</li>
-          <li><b>Turn Bluetooth on.</b> iOS gives no app a way to switch the radio on, so the app can only ask you to do it.</li>
-          <li><b>Let the search finish.</b> Each scan runs for fifteen seconds. Tap Connect again if the first pass comes up empty.</li>
+          <li><b>Turn Bluetooth on.</b> iOS gives no app a way to switch the radio on, so the app can only ask you to do it. Once Bluetooth is on, the app continues by itself.</li>
+          <li><b>Let the search finish.</b> Each scan runs for fifteen seconds. Tap Retry in the monitor list if the first pass comes up empty.</li>
         </ol>
       </div>
 
       <div>
-        <p class="q">Nothing happens when I tap Connect.</p>
-        <p>Bluetooth permission was probably denied at some point, and iOS will not ask twice. Open Settings, find Simple Heart Rate Monitor in the app list, and switch Bluetooth on. Then tap Connect again.</p>
+        <p class="q">It says Bluetooth access was denied.</p>
+        <p>Bluetooth permission was denied at some point, and iOS will not ask twice. Tap Open Settings in the message, or open Settings and find Simple Heart Rate Monitor in the app list. Switch Bluetooth on, then return to the app and tap Connect again.</p>
+      </div>
+
+      <div>
+        <p class="q">Connect goes straight to the wrong monitor.</p>
+        <p>Connect goes to the monitor that last connected successfully. To use a different one, open the menu and tap Choose another monitor. Forget preferred monitor removes the saved one, and Connect then opens the monitor list. If the saved monitor does not answer, the app offers Retry, Choose another, and Dismiss.</p>
       </div>
 
       <div>
         <p class="q">It connects, then drops out.</p>
-        <p>Usually electrode contact or range. Wet the pads, tighten the strap, and keep the phone within a few metres. The app retries five times on its own before giving up; tap Connect to start over. A failing strap battery causes the same pattern.</p>
+        <p>Usually electrode contact or range. Wet the pads, tighten the strap, and keep the phone within a few metres. While the app is on screen, it tries five times to reconnect, and the session continues across the gap. With the phone locked or the app in the background, it waits up to 30 minutes for the sensor to come back. If it gives up, tap Connect to start over.</p>
+        <p>A failing strap battery causes the same pattern. The app shows Battery low when the sensor reports 20 percent or less.</p>
       </div>
 
       <div>
@@ -100,27 +106,34 @@
 
       <div>
         <p class="q">My session was not saved.</p>
-        <p>Recordings shorter than one minute are discarded, deliberately, so a mistaken tap does not clutter your history. Recording also stops if the app is force quit or the phone restarts; it does not resume by itself.</p>
+        <p>Recording starts with the first reading, and a session that spans less than one minute of readings is discarded, deliberately, so a mistaken tap does not clutter your history.</p>
+        <p>Recording also stops if the app is force quit, or if iOS or a restart closes it, and it does not resume by itself. The next time you open the app, it keeps the readings saved up to that point as a session marked incomplete in History.</p>
       </div>
 
       <div>
-        <p class="q">A message said recording stopped.</p>
-        <p>The app could not write to storage. Free up space and reconnect, which starts a fresh recording. Live readings keep working in the meantime.</p>
+        <p class="q">It says the session is no longer being saved.</p>
+        <p>The phone ran out of storage. Live readings keep working, but nothing more is written. When the session ends, the part saved before the error appears in History, marked incomplete. Free up space, then disconnect and connect again to start a fresh recording.</p>
       </div>
 
       <div>
         <p class="q">Where are my recordings kept?</p>
-        <p>In files inside the app on your phone. Nothing is uploaded anywhere. Export any session as CSV for a spreadsheet or PDF for reading, from the session's detail screen. Deleting the app deletes the recordings with it, so export anything you want to keep first.</p>
+        <p>In files inside the app on your phone. Nothing is uploaded anywhere. Export any session as CSV for a spreadsheet or PDF for reading, from the session's detail screen, or every session at once as a ZIP with the export button at the top of History. The detail screen also lets you give a session a name and notes. Deleting the app deletes the recordings with it, so export anything you want to keep first.</p>
+      </div>
+
+      <div>
+        <p class="q">My history did not move to my new iPhone.</p>
+        <p>Recordings are kept out of iCloud and computer backups, so they do not move to a new iPhone with the rest of your data. On the old phone, open History, tap the export button at the top right (the arrow pointing up), and save the ZIP somewhere the new phone can reach, such as iCloud Drive. On the new phone, tap the import button beside it (the arrow pointing down) and choose that ZIP.</p>
       </div>
 
       <div>
         <p class="q">Can I bring sessions over from the Android version?</p>
-        <p>Yes. The file format is identical in both directions. Export from one, import into the other, single files or a ZIP of many.</p>
+        <p>Yes, with Android version 3.3 or later. Export a session as CSV, or every session as a ZIP, on one phone and import the file on the other. Files exported by older Android versions import here as well.</p>
       </div>
 
       <div>
         <p class="q">I cannot hear the spoken readings.</p>
-        <p>Raise the media volume rather than the ringer volume. Readings play through the media channel, which means they are audible even with the phone switched to silent. If headphones are connected, the audio follows them.</p>
+        <p>Raise the media volume rather than the ringer volume. Readings play through the media channel, which means they are audible even with the phone switched to silent. If headphones are connected, the audio follows them. Music is turned down while the app speaks.</p>
+        <p>During a phone call, readings are skipped. If the app says voice is unavailable for this session, turn voice readout off and on again to retry.</p>
       </div>
 
       <div>
@@ -130,8 +143,15 @@
       </div>
 
       <div>
+        <p class="q">How does the target zone work?</p>
+        <p>Open the menu and tap Target zone, under Zones and alerts. Choose one zone, several adjacent zones, or a BPM range with a lower limit, an upper limit, or both. A zone target needs zones switched on. The target is drawn on the live graph.</p>
+        <p>Switch on Warn outside the target to get a spoken warning, a vibration, or both, when your heart rate stays outside the target for five seconds. With the app in the background or the phone locked, the vibration is the standard system one. iPad cannot vibrate, so there the warning can only be spoken.</p>
+      </div>
+
+      <div>
         <p class="q">Does it keep recording with the screen off?</p>
-        <p>Yes. Lock the phone and put it in a pocket. Readings, recording, and spoken announcements all continue.</p>
+        <p>Yes. Lock the phone and put it in a pocket. Readings, recording, spoken readings, and target warnings all continue, and the Lock Screen shows your heart rate and a Stop button in a Live Activity. While the app is on screen with a monitor connected, it keeps the display on.</p>
+        <p>Recording ends if you force quit the app by swiping it away in the app switcher.</p>
       </div>
 
       <div>
@@ -141,7 +161,7 @@
 
       <div>
         <p class="q">What does it run on?</p>
-        <p>iPhone with iOS 17 or later. Available in English, German, Swiss German, French, Spanish, and Italian.</p>
+        <p>iPhone or iPad with iOS 17 or later. Available in English, German, Swiss German, French, Spanish, and Italian.</p>
       </div>
 
     </div>
@@ -150,7 +170,7 @@
   <section>
     <h2>Contact</h2>
     <div class="contact">
-      <p>Bug reports, sensors that should work but do not, and anything else. Tell me your iPhone model, your iOS version, and the exact name of your sensor, and you will get a much faster answer.</p>
+      <p>Bug reports, sensors that should work but do not, and anything else. Tell me your iPhone or iPad model, your iOS version, and the exact name of your sensor, and you will get a much faster answer.</p>
       <p class="addr"><a href="mailto:bartindev@proton.me">bartindev(at)proton.me</a></p>
     </div>
   </section>
@@ -160,7 +180,7 @@
 </main>
 
 <footer>
-  <p class="meta">Simple Heart Rate Monitor &middot; iOS 1.0.1</p>
+  <p class="meta">Simple Heart Rate Monitor &middot; iOS 1.2.0</p>
   <p>A fitness and general wellness app. Not a medical device. Not intended to diagnose, treat, cure, or prevent any disease or condition, and not to be used for medical decisions. Seek medical attention for chest pain, breathlessness, dizziness, or an irregular heartbeat.</p>
   <p>Not affiliated with Apple, Polar, Garmin, Wahoo, WHOOP, Coospo, Magene, Suunto, Scosche, Decathlon, Fitbit, or Oura. Product names are the trademarks of their respective owners and are listed only to describe sensor compatibility.</p>
 </footer>
