@@ -95,7 +95,8 @@
 
       <div>
         <p class="q">It connects, then drops out.</p>
-        <p>Usually electrode contact or range. Wet the pads, tighten the strap, and keep the phone within a few metres. While the app is on screen, it tries five times to reconnect, and the session continues across the gap. With the phone locked or the app in the background, it waits up to 30 minutes for the sensor to come back. If it gives up, tap Connect to start over.</p>
+        <p>Usually electrode contact or range. Wet the pads, tighten the strap, and keep the phone within a few metres. While the app is on screen, it tries five times to reconnect, then waits up to an hour for the sensor to come back. With the phone locked or the app in the background, that wait starts at once, and iOS decides when each attempt runs, so reconnecting can take longer. The session continues across the gap. If the app gives up, tap Connect to start over.</p>
+        <p>If the sensor reports that it has lost contact with your skin, the app ignores its readings and shows No recent heart rate until contact returns.</p>
         <p>A failing strap battery causes the same pattern. The app shows Battery low when the sensor reports 20 percent or less.</p>
       </div>
 
@@ -116,24 +117,35 @@
       </div>
 
       <div>
+        <p class="q">It says the app could not verify backup exclusion.</p>
+        <p>The app keeps recordings and zone settings out of backups, and it checks this before it saves. If the check fails, it pauses saving to the affected folder, so new recordings or settings may not be kept. Tap Retry in the message. If the message comes back, restart the phone and try again, and write to the address below if that does not help.</p>
+      </div>
+
+      <div>
         <p class="q">Where are my recordings kept?</p>
-        <p>In files inside the app on your phone. Nothing is uploaded anywhere. Export any session as CSV for a spreadsheet or PDF for reading, from the session's detail screen, or every session at once as a ZIP with the export button at the top of History. The detail screen also lets you give a session a name and notes. Deleting the app deletes the recordings with it, so export anything you want to keep first.</p>
+        <p>In files inside the app on your phone. Nothing is uploaded anywhere. Export any session as CSV for a spreadsheet or PDF for reading, from the session's detail screen. The export button at the top of History exports every session as a ZIP; to export only some, tap Select, choose them, and then export. The detail screen also lets you give a session a name and notes. Deleting the app deletes the recordings with it, so export anything you want to keep first.</p>
+      </div>
+
+      <div>
+        <p class="q">The export report says sessions were not exported.</p>
+        <p>The report gives the reason beside each file. Examples are a file that could not be read, one with less than a minute of usable data, and one that is too large for the app to import again. Share originals in the same report saves unmodified copies of those files in a separate ZIP. Keep that ZIP before you delete the sessions, but do not rely on importing it, because the app may not be able to restore those files.</p>
+        <p>Files the app cannot read at all have their own section in History, where you can share copies or delete them.</p>
       </div>
 
       <div>
         <p class="q">My history did not move to my new iPhone.</p>
-        <p>Recordings are kept out of iCloud and computer backups, so they do not move to a new iPhone with the rest of your data. On the old phone, open History, tap the export button at the top right (the arrow pointing up), and save the ZIP somewhere the new phone can reach, such as iCloud Drive. On the new phone, tap the import button beside it (the arrow pointing down) and choose that ZIP.</p>
+        <p>Recordings are kept out of iCloud and computer backups, so they do not move to a new iPhone with the rest of your data. On the old phone, open History, tap the export button at the top right (the arrow pointing up), and save the ZIP somewhere the new phone can reach, such as iCloud Drive. On the new phone, tap the import button beside it (the arrow pointing down) and choose that ZIP. A large history is split into several ZIP files; save all of them and import them one at a time. Sessions already on the new phone are not overwritten.</p>
       </div>
 
       <div>
         <p class="q">Can I bring sessions over from the Android version?</p>
-        <p>Yes, with Android version 3.3 or later. Export a session as CSV, or every session as a ZIP, on one phone and import the file on the other. Files exported by older Android versions import here as well.</p>
+        <p>Yes, with Android version 3.3 or later. Export a session as CSV, or every session as a ZIP, on one phone and import the file on the other. Sessions with a name or notes need Android version 3.4 or later. Files exported by older Android versions import here as well.</p>
       </div>
 
       <div>
         <p class="q">I cannot hear the spoken readings.</p>
         <p>Raise the media volume rather than the ringer volume. Readings play through the media channel, which means they are audible even with the phone switched to silent. If headphones are connected, the audio follows them. Music is turned down while the app speaks.</p>
-        <p>During a phone call, readings are skipped. If the app says voice is unavailable for this session, turn voice readout off and on again to retry.</p>
+        <p>During a phone call, readings are skipped. If the app says speech is unavailable, open the menu and tap Retry speech under Voice. If that does not help, check the installed voices in the iOS Settings.</p>
       </div>
 
       <div>
@@ -145,12 +157,12 @@
       <div>
         <p class="q">How does the target zone work?</p>
         <p>Open the menu and tap Target zone, under Zones and alerts. Choose one zone, several adjacent zones, or a BPM range with a lower limit, an upper limit, or both. A zone target needs zones switched on. The target is drawn on the live graph.</p>
-        <p>Switch on Warn outside the target to get a spoken warning, a vibration, or both, when your heart rate stays outside the target for five seconds. With the app in the background or the phone locked, the vibration is the standard system one. iPad cannot vibrate, so there the warning can only be spoken.</p>
+        <p>Switch on Warn outside the target to get a spoken warning, a vibration, or both, when your heart rate stays outside the target for five seconds. With the app in the background or the phone locked, the vibration is the standard system one. iPad cannot vibrate, so there the warning can only be spoken. If none of the warnings you chose can work, the main screen shows Target warnings unavailable.</p>
       </div>
 
       <div>
         <p class="q">Does it keep recording with the screen off?</p>
-        <p>Yes. Lock the phone and put it in a pocket. Readings, recording, spoken readings, and target warnings all continue, and the Lock Screen shows your heart rate and a Stop button in a Live Activity. While the app is on screen with a monitor connected, it keeps the display on.</p>
+        <p>Yes. Lock the phone and put it in a pocket. Readings, recording, spoken readings, and target warnings all continue, and the Lock Screen shows your last heart rate, the time it arrived, and a Stop button in a Live Activity. While the app is on screen with a monitor connected, it keeps the display on.</p>
         <p>Recording ends if you force quit the app by swiping it away in the app switcher.</p>
       </div>
 
@@ -180,7 +192,7 @@
 </main>
 
 <footer>
-  <p class="meta">Simple Heart Rate Monitor &middot; iOS 1.2.0</p>
+  <p class="meta">Simple Heart Rate Monitor &middot; iOS 1.3.0</p>
   <p>A fitness and general wellness app. Not a medical device. Not intended to diagnose, treat, cure, or prevent any disease or condition, and not to be used for medical decisions. Seek medical attention for chest pain, breathlessness, dizziness, or an irregular heartbeat.</p>
   <p>Not affiliated with Apple, Polar, Garmin, Wahoo, WHOOP, Coospo, Magene, Suunto, Scosche, Decathlon, Fitbit, or Oura. Product names are the trademarks of their respective owners and are listed only to describe sensor compatibility.</p>
 </footer>

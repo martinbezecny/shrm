@@ -18,7 +18,7 @@
 <main>
 
   <header class="hero">
-    <p class="eyebrow">Privacy policy &middot; iOS version 1.2.0</p>
+    <p class="eyebrow">Privacy policy &middot; iOS version 1.3.0</p>
     <h1>Nothing leaves<span>your phone.</span></h1>
     <p class="lede">This is short because there is almost nothing to describe.</p>
   </header>
@@ -32,7 +32,7 @@
     <h2>What the app collects</h2>
     <p>Nothing. There is no account, no sign-in, no registration, and no profile. The app asks for no name, email address, date of birth, or any other identifier.</p>
     <p>You can tell it two things about yourself, both optional. One is your age and sex, and only if you ask it to estimate your maximum heart rate for the zone display; see <a href="#zones">Heart rate zones</a> below. The other, since version 1.2.0, is a name and notes that you may add to a recorded session; see <a href="#readings">Your heart rate readings</a>. The app transmits neither.</p>
-    <p>It contains no analytics, no crash reporting, and no advertising. Its one third-party component is ZIPFoundation, an open-source library that reads and writes ZIP archives on the device when you export or import every session at once. The app makes no network requests of any kind, because the code to make one is not present in the app.</p>
+    <p>It contains no analytics, no crash reporting, and no advertising. Its one third-party component is ZIPFoundation, an open-source library that reads and writes ZIP archives on the device when you export or import several sessions at once. The app makes no network requests of any kind, because the code to make one is not present in the app.</p>
     <p>Because nothing is collected, there are no third parties to disclose. No advertising network, analytics provider, cloud service, support platform, or other partner receives any information about you or your use of the app. In App Store Connect the app declares that no data is collected, and its bundled privacy manifest lists no collected data types and declares no tracking.</p>
   </section>
 
@@ -40,9 +40,10 @@
     <h2>Your heart rate readings</h2>
     <p>Readings arrive from your Bluetooth sensor, appear on screen, and are written to files inside the app's own storage on your device. They stay there. They are never transmitted, never uploaded, and never seen by the developer or anyone else. The developer has no access to your readings, your session history, or your settings, and no technical means of obtaining them.</p>
     <p>Session history is likewise stored only on the device, as files in the app's private container, which other apps and the Files app cannot open. Each file holds the readings with their times, the start time and time zone of the session, the zone thresholds in force, and the name your heart rate monitor advertises over Bluetooth (if it advertises none, the first eight characters of the identifier iOS gives it). A recording that spans less than one minute of readings is discarded.</p>
-    <p>Since version 1.2.0 you can give a session a name and notes in History. The text is written into that session's file and nowhere else, and you can change or clear it at any time.</p>
+    <p>Since version 1.2.0 you can give a session a name and notes in History. The text is written into that session's file, and you can change or clear it at any time.</p>
+    <p>Since version 1.3.0 the app also keeps a summary of each session in one further file, so that History opens faster. The summary holds the session's times, statistics, zone thresholds, monitor name, name, and notes. It is stored in the same private folder as the sessions and is excluded from backups with them, and the app discards it when you delete a session.</p>
     <p>The live graph draws recent readings that the app holds in memory while it runs, up to 30 minutes of them. It writes nothing beyond the session file already described, and those readings are cleared when recording stops or the app closes.</p>
-    <p>If the phone runs out of storage mid-session, or the app is closed while it records, the readings saved up to that point are kept as a session marked incomplete in History. The original recording file is kept in the app's private storage as well, for recovery. The app deletes it when you delete the recovered session, and otherwise once it is 30 days old. A short note recording the outcome (not the readings) is kept until you acknowledge it.</p>
+    <p>If the phone runs out of storage mid-session, or the app is closed while it records, the readings saved up to that point are kept as a session marked incomplete in History. The original recording file is kept in the app's private storage as well, for recovery. The app deletes it when you delete the recovered session, and otherwise once it is 30 days old. Since version 1.3.0 there is one exception: an original that the app has not finished recovering, or whose recovery it cannot verify, is kept until that is resolved or you delete the app. A short note recording the outcome (not the readings) is kept until you acknowledge it.</p>
   </section>
 
   <section id="zones">
@@ -65,29 +66,30 @@
 
   <section>
     <h2>Exporting and sharing</h2>
-    <p>You can export a session as a CSV or PDF file, or every session at once as a ZIP archive of CSV files. The ZIP can be imported again to restore the sessions. The app prepares the file on your device and hands it to the standard iOS share sheet, at which point <strong>you choose where it goes</strong>: Files, Mail, a messaging app, a cloud drive, or anywhere else installed on your phone.</p>
+    <p>You can export a session as a CSV or PDF file, or several sessions at once as a ZIP archive of CSV files: every session, or since version 1.3.0 a selection. A large export is split into several archives. The archives can be imported again to restore the sessions. The app prepares the file on your device and hands it to the standard iOS share sheet, at which point <strong>you choose where it goes</strong>: Files, Mail, a messaging app, a cloud drive, or anywhere else installed on your phone.</p>
     <p>This is the only route by which your readings can leave the device, and only you can open it. Once a file has been sent somewhere, it is governed by the privacy policy of whatever service or app you sent it to, not by this one. Choose deliberately.</p>
     <p>An exported CSV, including each file inside the ZIP, begins with a few lines of metadata: the name your heart rate monitor advertises over Bluetooth (or the shortened identifier, if it advertises none), the exact start time, and the time zone of the session. The PDF shows the monitor's name too. The name can identify the device (some include a serial number), so check it before sharing.</p>
     <p>Since version 1.2.0 a session's name and notes, if you entered any, are part of its CSV and its PDF. Read them before you share the file.</p>
     <p>An exported CSV carries the zone thresholds that were in force for that session, meaning the maximum heart rate and the five boundaries calculated from it. Your age and sex are not written to it, nor to the PDF, which can show the same zone lines you see on screen and, since version 1.2.0, the time spent in each zone.</p>
-    <p>Files prepared for export are kept in the app's cache. The app deletes those older than a day the next time you export, and iOS can clear the cache sooner when storage runs low.</p>
-    <p>Importing works the same way in reverse. The app reads only the files you choose in the system file picker and cannot see the rest of your phone.</p>
+    <p>Since version 1.3.0 the app can also share unmodified copies of its own session files, for sessions that it cannot read or cannot export in full. These copies hold everything the session file holds, including the monitor's name and any session name and notes.</p>
+    <p>Files prepared for export are kept in the app's cache. The app deletes those older than a day the next time it starts or you export, and iOS can clear the cache sooner when storage runs low.</p>
+    <p>Importing works the same way in reverse. The app reads only the files you choose in the system file picker and cannot see the rest of your phone. While it checks a file, it keeps a temporary copy in its private storage.</p>
   </section>
 
   <section>
     <h2>iCloud and device backups</h2>
-    <p>iOS includes app data in iCloud backups and in backups made on a computer, but the app withholds its health data from them. Your recorded sessions (with their names and notes), your zone and target settings (age, sex, the manual or measured maximum, the target and its warnings), the preferred monitor, and the note about any failed recording are excluded. Theme, text size, voice readout, live graph, and zone line settings are ordinary preference data and are backed up and restored with the rest of your phone.</p>
-    <p>The same exclusion applies when you move to a new iPhone, so your history does not travel with the rest of your data. To move it, export every session from History as a ZIP on the old phone and import that ZIP on the new one.</p>
+    <p>iOS includes app data in iCloud backups and in backups made on a computer, but the app withholds its health data from them. Your recorded sessions (with their names and notes), your zone and target settings (age, sex, the manual or measured maximum, the target and its warnings), the preferred monitor, and the note about any failed recording are excluded. Since version 1.3.0 the app checks that this exclusion is in place before it saves to those folders. If it cannot confirm it, it pauses saving there and tells you. Theme, text size, voice readout, live graph, and zone line settings are ordinary preference data and are backed up and restored with the rest of your phone.</p>
+    <p>The same exclusion applies when you move to a new iPhone, so your history does not travel with the rest of your data. To move it, export every session from History on the old phone and import the resulting ZIP, or each of them if there are several, on the new one.</p>
   </section>
 
   <section>
     <h2>Deleting your data</h2>
-    <p>Delete sessions individually, or several at once, from the history screen inside the app. Forget preferred monitor, in the menu, erases the saved monitor. To remove everything, delete the app: that erases all recordings and settings from the device. Export anything you want to keep before you do, because deletion is permanent and no copy of your recordings is held anywhere else.</p>
+    <p>Delete sessions individually, or several at once, from the history screen inside the app. Files the app cannot read are deleted from their own section on the same screen. Forget preferred monitor, in the menu, erases the saved monitor. To remove everything, delete the app: that erases all recordings and settings from the device. Export anything you want to keep before you do, because deletion is permanent and no copy of your recordings is held anywhere else.</p>
   </section>
 
   <section>
     <h2>Settings you enter</h2>
-    <p>Your text size, theme, voice readout and its interval, live graph and its time window, and the zone line setting for History are stored on the device so the app remembers them. They are used for nothing but the features they configure, and they leave the phone only inside your own iCloud or computer backup, as described above. Zone and target settings and the preferred monitor are described in their own sections.</p>
+    <p>Your text size, theme, voice readout and its interval, live graph with its time window and time axis, and the zone line setting for History are stored on the device so the app remembers them. They are used for nothing but the features they configure, and they leave the phone only inside your own iCloud or computer backup, as described above. Zone and target settings and the preferred monitor are described in their own sections.</p>
   </section>
 
   <section>
@@ -97,8 +99,8 @@
 
   <section>
     <h2>Live Activity</h2>
-    <p>While a monitor is connected, the app shows a Live Activity on the iPhone Lock Screen and, on models that have one, in the Dynamic Island. It shows the connection status, your current heart rate while recording, the monitor's name, and a Stop button. The app updates it directly on the phone and uses no push notifications, so nothing about it passes through Apple's servers or anyone else's.</p>
-    <p>Depending on your lock screen settings, your heart rate may be visible there to anyone who sees the phone. To turn the Live Activity off, open Settings, then Simple Heart Rate Monitor, and switch off Live Activities. Recording works the same without it.</p>
+    <p>While a monitor is connected, the app shows a Live Activity on the iPhone Lock Screen and, on models that have one, in the Dynamic Island. It shows the connection status, your last heart rate while recording, since version 1.3.0 the time it arrived, the monitor's name, and a Stop button. The app updates it directly on the phone and uses no push notifications, so nothing about it passes through Apple's servers or anyone else's.</p>
+    <p>Depending on your lock screen settings, your heart rate may be visible there to anyone who sees the phone. Since version 1.3.0 the app marks the heart rate, its time, and the monitor's name as sensitive, which lets iOS hide them on a locked phone if your settings ask for that. To turn the Live Activity off, open Settings, then Simple Heart Rate Monitor, and switch off Live Activities. Recording works the same without it.</p>
   </section>
 
   <section>
@@ -148,7 +150,7 @@
 </main>
 
 <footer>
-  <p class="meta">Applies to iOS version 1.2.0 &middot; Last updated 19 December 2026</p>
+  <p class="meta">Applies to iOS version 1.3.0 &middot; Last updated 26 December 2026</p>
   <p><a href="index.html">Support</a></p>
 </footer>
 
