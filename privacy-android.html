@@ -18,7 +18,7 @@
 <main>
 
   <header class="hero">
-    <p class="eyebrow">Privacy policy &middot; Android version 3.6</p>
+    <p class="eyebrow">Privacy policy &middot; Android version 3.7</p>
     <h1>Nothing leaves<span>your phone.</span></h1>
     <p class="lede">This is short because there is almost nothing to describe.</p>
   </header>
@@ -40,7 +40,8 @@
     <h2>Your heart rate readings</h2>
     <p>Readings arrive from your Bluetooth sensor, appear on screen, and are written to files inside the app's own storage on your device. They stay there. They are never transmitted, never uploaded, and never seen by the developer or anyone else. The developer has no access to your readings, your session history, or your settings, and no technical means of obtaining them.</p>
     <p>Session history is likewise stored only on the device, as plain CSV files in the app's private directory, which no other app can read. Each file holds the readings with their times, the start time and time zone of the session, the zone thresholds in force, and the name your heart rate monitor advertises over Bluetooth (its Bluetooth address, if it advertises no name). A recording that spans less than one minute is discarded.</p>
-    <p>Since version 3.4 you can give a session a name and notes in History. The text is written into that session's file and nowhere else, and you can change or clear it at any time.</p>
+    <p>Since version 3.4 you can give a session a name and notes in History. The text is written into that session's file, and you can change or clear it at any time.</p>
+    <p>The app also keeps a summary of each session in one further file, so that History opens faster. The summary holds the session's times, statistics, zone thresholds, monitor name, name, and notes. It is stored in the same private folder as the sessions and is treated like them in backups and transfers. Since version 3.7 the app discards it whenever you delete a session, before it removes the session itself.</p>
     <p>The live graph added in version 3.2 draws recent readings that the app holds in memory while it runs, up to 30 minutes of them. It writes nothing beyond the session file already described, and those readings are cleared when recording stops or the app closes.</p>
     <p>If the phone runs out of storage mid-session, the app tells you the session is no longer being saved and keeps whatever recording data it can for recovery. A short note recording that outcome (not the readings) is kept in the app's private storage until you acknowledge it. Recording data kept for recovery stays there too. The app deletes it when you delete the recovered session, and otherwise once it is 30 days old.</p>
   </section>
@@ -65,19 +66,20 @@
 
   <section>
     <h2>Exporting and sharing</h2>
-    <p>You can export a session as a CSV or PDF file, or several sessions at once as a ZIP archive of CSV files: every session, or since version 3.6 a selection. The ZIP can be imported again to restore the sessions. The app prepares the file on your device and hands it to the standard Android share sheet, at which point <strong>you choose where it goes</strong>: Files, Drive, Gmail, a messaging app, or anywhere else installed on your phone. The app you picked receives temporary access to the exported files and to nothing else.</p>
+    <p>You can export a session as a CSV or PDF file, or several sessions at once as a ZIP archive of CSV files: every session, or since version 3.6 a selection. A large export is split into several archives. The archives can be imported again to restore the sessions. The app prepares the file on your device and hands it to the standard Android share sheet, at which point <strong>you choose where it goes</strong>: Files, Drive, Gmail, a messaging app, or anywhere else installed on your phone. The app you picked receives temporary access to the exported files and to nothing else.</p>
     <p>This is the only route by which your data can deliberately leave the device, and only you can open it. Once a file has been sent somewhere, it is governed by the privacy policy of whatever service or app you sent it to, not by this one. Choose deliberately.</p>
     <p>Since version 3.3 an exported CSV, including each file inside the ZIP, also begins with a few lines of metadata: the name your heart rate monitor advertises over Bluetooth (its Bluetooth address, if it advertises no name), the exact start time, and the time zone of the session. The monitor's name can identify the device (some include a serial number), so check it before sharing.</p>
     <p>Since version 3.4 a session's name and notes, if you entered any, are part of its CSV and its PDF. Read them before you share the file.</p>
     <p>An exported CSV carries the zone thresholds that were in force for that session, meaning the maximum heart rate and the five boundaries calculated from it. Your age and sex are not written to it, nor to the PDF, which shows the same zone lines you see on screen and, since version 3.4, the time spent in each zone.</p>
-    <p>Files prepared for export are held temporarily in the app's cache and removed automatically within a day.</p>
-    <p>Importing works the same way in reverse. The app reads only the files you hand it through the system file picker; it requests no storage permission and cannot see the rest of your phone.</p>
+    <p>The app can also share unmodified copies of its own session files: those it cannot read and, since version 3.7, those it cannot export in full. These copies hold everything the session file holds, including the monitor's name or address and any session name and notes.</p>
+    <p>Files prepared for export are kept in the app's cache. The app deletes those older than a day the next time you export and, since version 3.7, the next time it starts. Android can clear the cache sooner when storage runs low.</p>
+    <p>Importing works the same way in reverse. The app reads only the files you hand it through the system file picker; it requests no storage permission and cannot see the rest of your phone. While it checks a file, it keeps a temporary copy in its private storage.</p>
   </section>
 
   <section>
     <h2>Android backup</h2>
     <p>Android's own backup service is left switched on, but the health data is withheld from it. Your recorded sessions (with their names and notes), your zone and target settings (age, sex, the manual or measured maximum, the target and its warnings), the address and name of your preferred monitor, and the note about any failed recording are excluded from the daily backup into your Google account, on every Android version the app supports. Theme, text size, live graph and voice readout settings, and donation state are ordinary preference data and still restore after a reinstall.</p>
-    <p>On Android 12 and later, a direct phone-to-phone transfer is treated differently: it is local, you start it yourself when setting up the new device, and it carries everything, history included, so that replacing a phone is not a data-loss event. On Android 11 and older, one set of rules governs backup and transfer alike, so the excluded items do not travel by transfer either. To move your history from such a phone, or at any other time, use the ZIP export and import on the history screen.</p>
+    <p>On Android 12 and later, a direct phone-to-phone transfer is treated differently: it is local, you start it yourself when setting up the new device, and it carries everything, history included, so that replacing a phone is not a data-loss event. On Android 11 and older, one set of rules governs backup and transfer alike, so the excluded items do not travel by transfer either. To move your history from such a phone, or at any other time, use the export and import on the history screen.</p>
     <p>If you would rather no backup happened at all, turn it off for this app in your phone's system settings, under Google, then Backup.</p>
   </section>
 
@@ -88,7 +90,7 @@
 
   <section>
     <h2>Settings you enter</h2>
-    <p>Your text size, theme, voice readout and its interval, live graph and its time window, and zone-line preferences are stored on the device so the app remembers them. All of it is kept in the app's private storage, is used for nothing but the features it configures, and leaves the phone only through the Android backup described above. Zone and target settings and the preferred monitor are described in their own sections.</p>
+    <p>Your text size, theme, voice readout and its interval, live graph with its time window and time axis, and zone-line preferences are stored on the device so the app remembers them. All of it is kept in the app's private storage, is used for nothing but the features it configures, and leaves the phone only through the Android backup described above. Zone and target settings and the preferred monitor are described in their own sections.</p>
   </section>
 
   <section>
@@ -100,7 +102,7 @@
     <h2>Permissions</h2>
     <p>On Android 12 and later the app requests one thing: Nearby devices, meaning Bluetooth scanning and connection. It is used solely to discover and communicate with your heart rate sensor. The app declares to Android that it never uses the scan to work out your location.</p>
     <p>On Android 11 and older the system delivers Bluetooth scan results only to apps holding a location permission, and only while Location is switched on. The app therefore asks for it on those versions, and will tell you if Location is off. It does not read your location, does not store it, and does not use it for anything: the permission exists solely because older versions of Android make it the price of a Bluetooth scan.</p>
-    <p>Since version 3.1 the app keeps recording with the screen off or another app in front, and shows a persistent notification with the current heart rate and a Stop button while it does. On Android 13 and later it asks for permission to post that notification. Refusing it hides the notification but does not stop recording. The notification is drawn by Android on your own phone; depending on your lock screen settings, your heart rate may be visible there while a session runs.</p>
+    <p>Since version 3.1 the app keeps recording with the screen off or another app in front, and shows a persistent notification with a Stop button and your heart rate while it does; since version 3.7 this is the last reading and the time it arrived. On Android 13 and later it asks for permission to post that notification. Refusing it hides the notification but does not stop recording. The notification is drawn by Android on your own phone. Since version 3.7 the app marks it as private, so a lock screen set to hide sensitive content shows only the app's name and icon. With other lock screen settings, your heart rate may be visible there while a session runs.</p>
     <p>For voice readout, the app is allowed to see which speech engines are installed on your phone. Android does not ask you about this, and the result stays on the device.</p>
     <p>No camera, microphone, contacts, photos, storage, body sensor, or internet permission is requested.</p>
   </section>
@@ -152,7 +154,7 @@
 </main>
 
 <footer>
-  <p class="meta">Applies to Android version 3.6 &middot; Last updated 11 December 2026</p>
+  <p class="meta">Applies to Android version 3.7 &middot; Last updated 26 December 2026</p>
 </footer>
 
 </body>
